@@ -188,6 +188,13 @@ this.loggingService = new FakeGatoHistoryService(accessoryType, Accessory, {
 	keyPath:'/place/to/store/my/keys/' 	// where to find client_secret.json, if empty it will be used the -U homebridge option if present or .homebridge
 });
 ```
+
+You need to install the `googleapis` package, which can be done with the command:
+
+```sh
+npm install googleapis
+```
+
 For the setup of Google Drive, please follow the Google Drive Quickstart for Node.js instructions from https://developers.google.com/drive/api/quickstart/nodejs, except for these changes:
 * In Step 7 of "Authorize credentials for a desktop application" rename the downloaded file to "client_secret.json" and put it in fakegato-history directory.
 * Skip "Setup the sample"
