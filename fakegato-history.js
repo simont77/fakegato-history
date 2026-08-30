@@ -697,8 +697,19 @@ module.exports = function (pHomebridge) {
 							} catch (e) {
 								this.log.debug("**Fakegato-history  ERROR fetching persisting data restart from zero - invalid JSON**", e);
 								cb(e, false);
+								return;
 							}
 							cb(null, true);
+						} else {
+							// File exists but is empty (e.g. a previous write was interrupted, as by a
+							// process crash) — fs.readFile resolves this as err=null, data="", and an
+							// empty string is falsy, so this branch was previously unreachable and cb()
+							// was never called at all. That left this.loaded permanently false, since
+							// only this callback ever sets it — every future _addEntry()/save() call for
+							// this accessory would then retry forever without ever succeeding, silently,
+							// for as long as the empty file existed. Treat it the same as a missing file:
+							// no persisted data yet, start fresh.
+							cb(null, false);
 						}
 					} else {
 						// file don't exists
